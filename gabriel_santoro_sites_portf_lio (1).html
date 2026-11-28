@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriel Santoro Sites — Criação de Sites Sob Medida</title>
+    <meta name="description" content="Portfólio de Gabriel Santoro Sites. Criação de sites modernos, rápidos e responsivos que transformam visitantes em clientes.">
+
+    <!-- Google Fonts: Alternância entre Playfair Display (Editorial) e Plus Jakarta Sans (Moderna) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração personalizada da Paleta Creme & Verde Oliva + Fontes -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F9F5EE',
+                            200: '#F1E9DC',
+                            300: '#E5D9C5',
+                        },
+                        olive: {
+                            100: '#E9EFE6',
+                            200: '#CBD7C5',
+                            400: '#7D9271',
+                            600: '#556B45',
+                            700: '#3E5034',
+                            800: '#2E3C26',
+                            900: '#1F291A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-100 text-olive-900 font-sans antialiased selection:bg-olive-700 selection:text-cream-50 overflow-x-hidden">
+
+    <!-- ==========================================
+         NAVEGAÇÃO FIXA (HEADER)
+    =========================================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-cream-100/85 backdrop-blur-md border-b border-olive-900/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Marca com alternância de fontes -->
+            <a href="#inicio" class="group flex items-baseline gap-1.5 focus:outline-none">
+                <span class="font-sans font-semibold tracking-tight text-lg sm:text-xl text-olive-900">
+                    Gabriel Santoro
+                </span>
+                <span class="font-serif italic text-xl sm:text-2xl text-olive-600 group-hover:text-olive-800 transition-colors">
+                    Sites
+                </span>
+            </a>
+
+            <!-- Links Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-olive-800/80">
+                <a href="#projetos" class="hover:text-olive-900 transition-colors">Projetos</a>
+                <a href="#diferenciais" class="hover:text-olive-900 transition-colors">Diferenciais</a>
+                <a href="#processo" class="hover:text-olive-900 transition-colors">Como Funciona</a>
+                <a href="#contato" class="px-5 py-2.5 rounded-full bg-olive-800 text-cream-50 hover:bg-olive-700 transition-all shadow-sm hover:shadow-md">
+                    Quero meu site
+                </a>
+            </nav>
+
+            <!-- Botão Menu Mobile -->
+            <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl text-olive-900 hover:bg-cream-200 transition-colors">
+                <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Drawer Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-olive-900/10 px-5 pt-2 pb-6 shadow-lg">
+            <div class="flex flex-col space-y-3 text-base font-medium text-olive-900">
+                <a href="#projetos" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-cream-200 transition-colors">Projetos</a>
+                <a href="#diferenciais" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-cream-200 transition-colors">Diferenciais</a>
+                <a href="#processo" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-cream-200 transition-colors">Como Funciona</a>
+                <a href="#contato" class="mobile-link mt-2 py-3 px-4 text-center rounded-full bg-olive-800 text-cream-50 hover:bg-olive-700 transition-colors">
+                    Solicitar Orçamento
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         SEÇÃO HERO (COPY DE IMPACTO)
+    =========================================== -->
+    <section id="inicio" class="pt-32 pb-20 sm:pt-40 sm:pb-28 px-5 sm:px-8 relative">
+        <!-- Detalhe orgânico suave de fundo -->
+        <div class="pointer-events-none absolute top-24 right-0 w-72 h-72 sm:w-96 sm:h-96 bg-olive-200/40 rounded-full blur-3xl -z-10"></div>
+        <div class="pointer-events-none absolute bottom-0 left-0 w-64 h-64 bg-cream-300/50 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-5xl mx-auto text-center">
+            <!-- Selo de disponibilidade -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cream-200/90 border border-olive-900/10 text-xs sm:text-sm font-medium text-olive-800 mb-8">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-olive-600 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-olive-600"></span>
+                </span>
+                Agenda aberta para novos projetos
+            </div>
+
+            <!-- Título principal com alternância entre Sans e Serif Itálico -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-sans font-semibold tracking-tight text-olive-900 leading-[1.12] mb-6">
+                Seu negócio merece um site que
+                <span class="font-serif italic font-medium text-olive-600">encanta</span>
+                e gera
+                <span class="font-serif italic font-medium text-olive-600">clientes todos os dias.</span>
+            </h1>
+
+            <!-- Subtítulo persuasivo -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-olive-800/80 leading-relaxed mb-10 font-normal">
+                Antes de falar com você, seu cliente pesquisa o seu nome. Eu crio sites sob medida, elegantes e extremamente rápidos — pensados para transmitir autoridade imediata no computador e no celular.
+            </p>
+
+            <!-- Botões de Ação -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#projetos" class="w-full sm:w-auto px-8 py-4 rounded-full bg-olive-800 text-cream-50 font-medium text-base hover:bg-olive-700 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                    Explorar Portfólio
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+                <a href="https://wa.me/5521970420173?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20Gabriel%20Santoro%20Sites%20e%20quero%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cream-50 border border-olive-800/25 text-olive-900 font-medium text-base hover:bg-cream-200 transition-all flex items-center justify-center gap-2">
+                    Falar no WhatsApp
+                </a>
+            </div>
+
+            <!-- Faixa de garantias rápidas -->
+            <div class="mt-16 pt-8 border-t border-olive-900/10 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto text-sm text-olive-800/80">
+                <div class="flex items-center justify-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full bg-olive-100 text-olive-700 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    </span>
+                    <span>100% Adaptado para Celular</span>
+                </div>
+                <div class="flex items-center justify-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full bg-olive-100 text-olive-700 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </span>
+                    <span>Carregamento Ultra Rápido</span>
+                </div>
+                <div class="flex items-center justify-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full bg-olive-100 text-olive-700 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </span>
+                    <span>Design Exclusivo e Moderno</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO DE PROJETOS COM PREVIEW AO VIVO
+    =========================================== -->
+    <section id="projetos" class="py-20 sm:py-28 px-5 sm:px-8 bg-cream-50 border-y border-olive-900/10">
+        <div class="max-w-6xl mx-auto">
+            <!-- Cabeçalho da Seção -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-olive-600">
+                        Trabalhos Realizados
+                    </span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl md:text-5xl font-sans font-semibold text-olive-900 tracking-tight">
+                        Sites criados com <span class="font-serif italic font-medium text-olive-600">propósito</span>
+                    </h2>
+                </div>
+                <p class="max-w-md text-sm sm:text-base text-olive-800/75 leading-relaxed">
+                    Visualize a prévia ao vivo de cada projeto abaixo, teste na versão desktop ou celular e acesse o link publicado.
+                </p>
+            </div>
+
+            <!-- Grid onde os projetos são renderizados dinamicamente via JS -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+                <!-- Preenchido automaticamente pelo script abaixo -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO DIFERENCIAIS (POR QUE FAZER COMIGO)
+    =========================================== -->
+    <section id="diferenciais" class="py-20 sm:py-28 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-olive-600">
+                    Por que a Gabriel Santoro Sites?
+                </span>
+                <h2 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-sans font-semibold text-olive-900 tracking-tight">
+                    Muito além de um <span class="font-serif italic font-medium text-olive-600">layout bonito</span>
+                </h2>
+                <p class="mt-4 text-olive-800/75 text-base sm:text-lg">
+                    Cada detalhe é pensado estrategicamente para valorizar o seu trabalho e facilitar o contato do seu cliente.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-3xl bg-cream-200/60 border border-olive-900/10 hover:border-olive-600/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-olive-800 text-cream-50 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-olive-900 mb-3">
+                        Estética que gera <span class="font-serif italic text-olive-600 font-medium">autoridade</span>
+                    </h3>
+                    <p class="text-olive-800/75 text-sm sm:text-base leading-relaxed">
+                        A primeira impressão acontece em segundos. Um site limpo, harmônico e profissional faz o cliente confiar no seu serviço antes mesmo da primeira mensagem.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-8 rounded-3xl bg-cream-200/60 border border-olive-900/10 hover:border-olive-600/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-olive-800 text-cream-50 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-olive-900 mb-3">
+                        Experiência impecável no <span class="font-serif italic text-olive-600 font-medium">celular</span>
+                    </h3>
+                    <p class="text-olive-800/75 text-sm sm:text-base leading-relaxed">
+                        Mais de 80% das pessoas vão acessar seu site pelo Instagram ou WhatsApp. Seu projeto nasce desenhado para brilhar na palma da mão.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-8 rounded-3xl bg-cream-200/60 border border-olive-900/10 hover:border-olive-600/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-olive-800 text-cream-50 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-olive-900 mb-3">
+                        Foco total em <span class="font-serif italic text-olive-600 font-medium">conversão</span>
+                    </h3>
+                    <p class="text-olive-800/75 text-sm sm:text-base leading-relaxed">
+                        Textos claros, botões estratégicos e integração direta com o seu WhatsApp para transformar visitas curiosas em agendamentos e vendas reais.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO PROCESSO (COMO FUNCIONA)
+    =========================================== -->
+    <section id="processo" class="py-20 sm:py-24 px-5 sm:px-8 bg-cream-200/50 border-t border-olive-900/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-olive-600">
+                    Simples e Sem Complicação
+                </span>
+                <h2 class="mt-3 text-3xl sm:text-4xl font-sans font-semibold text-olive-900">
+                    Do primeiro contato ao site <span class="font-serif italic font-medium text-olive-600">no ar</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="relative p-6 sm:p-8 rounded-3xl bg-cream-50 border border-olive-900/10">
+                    <span class="font-serif italic text-5xl text-olive-200 font-semibold block mb-4">01</span>
+                    <h3 class="text-lg font-semibold text-olive-900 mb-2">Alinhamento Rápido</h3>
+                    <p class="text-sm sm:text-base text-olive-800/75 leading-relaxed">
+                        Conversamos sobre o seu negócio, seu público e o estilo visual que melhor representa a sua marca.
+                    </p>
+                </div>
+
+                <div class="relative p-6 sm:p-8 rounded-3xl bg-cream-50 border border-olive-900/10">
+                    <span class="font-serif italic text-5xl text-olive-200 font-semibold block mb-4">02</span>
+                    <h3 class="text-lg font-semibold text-olive-900 mb-2">Criação & Prévia</h3>
+                    <p class="text-sm sm:text-base text-olive-800/75 leading-relaxed">
+                        Eu desenvolvo o design e o código do seu site, e você acompanha a prévia real para ajustar cada detalhe até ficar perfeito.
+                    </p>
+                </div>
+
+                <div class="relative p-6 sm:p-8 rounded-3xl bg-cream-50 border border-olive-900/10">
+                    <span class="font-serif italic text-5xl text-olive-200 font-semibold block mb-4">03</span>
+                    <h3 class="text-lg font-semibold text-olive-900 mb-2">Publicação & Entrega</h3>
+                    <p class="text-sm sm:text-base text-olive-800/75 leading-relaxed">
+                        Seu site vai ao ar pronto para receber acessos, configurado para celular e preparado para atrair novos clientes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO CONTATO / CTA FINAL (VERDE OLIVA)
+    =========================================== -->
+    <section id="contato" class="py-20 sm:py-28 px-5 sm:px-8">
+        <div class="max-w-5xl mx-auto rounded-[2rem] bg-olive-800 text-cream-50 p-8 sm:p-12 md:p-16 shadow-xl relative overflow-hidden">
+            <!-- Decoração sutil de fundo -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-olive-600/30 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-olive-900/50 blur-3xl"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Coluna de Copy -->
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-olive-700/80 text-cream-200 text-xs font-medium tracking-wider uppercase">
+                        Vamos começar?
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-semibold leading-tight">
+                        Pronto para ter um site à altura do seu <span class="font-serif italic font-normal text-cream-300">trabalho?</span>
+                    </h2>
+                    <p class="text-cream-200/85 text-base leading-relaxed">
+                        Me conte um pouco sobre o seu projeto. Vou preparar uma proposta sob medida e sem compromisso para colocar sua marca em destaque na internet.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-4 text-sm text-cream-200/90">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-cream-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Resposta rápida
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-cream-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Orçamento sem compromisso
+                        </span>
+                    </div>
+
+                    <!-- Link Direto para o WhatsApp -->
+                    <div class="pt-3">
+                        <a href="https://wa.me/5521970420173?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20Gabriel%20Santoro%20Sites%20e%20quero%20fazer%20meu%20site%20com%20voc%C3%AA." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-olive-700/80 hover:bg-olive-600 border border-cream-200/20 text-cream-50 transition-all shadow-md hover:shadow-lg group">
+                            <span class="w-10 h-10 rounded-full bg-cream-50 text-olive-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.031 2C6.51 2 2.02 6.49 2.02 12.01c0 1.76.46 3.48 1.34 4.99L2 22l5.15-1.35c1.46.8 3.11 1.22 4.88 1.22h.01c5.52 0 10.01-4.49 10.01-10.01C22.05 6.49 17.55 2 12.031 2zm5.82 14.18c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.19.11-1.93-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.47-5.27-4.68-.15-.2-1.26-1.68-1.26-3.2 0-1.52.8-2.27 1.08-2.58.28-.31.62-.39.82-.39.21 0 .41 0 .59.01.19.01.44-.07.69.53.26.62.88 2.14.96 2.3.08.15.13.34.03.54-.1.2-.15.34-.31.52-.15.18-.32.4-.46.54-.15.15-.31.32-.13.63.18.31.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.21-.31.41-.26.69-.15.28.1 1.8.85 2.11 1 .31.15.52.23.59.36.08.13.08.75-.16 1.43z"/>
+                                </svg>
+                            </span>
+                            <div class="text-left">
+                                <span class="block text-[11px] uppercase tracking-wider text-cream-200/80 font-medium">Chamar direto no WhatsApp</span>
+                                <span class="block text-base font-semibold tracking-tight text-cream-50">(21) 97042-0173</span>
+                            </div>
+                            <svg class="w-4 h-4 text-cream-200 ml-1 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna do Formulário Rápido -->
+                <div class="lg:col-span-6">
+                    <form id="contact-form" class="bg-cream-50 text-olive-900 p-6 sm:p-8 rounded-3xl shadow-lg space-y-4">
+                        <div>
+                            <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-olive-700 mb-1.5">Seu Nome</label>
+                            <input type="text" id="client-name" required placeholder="Como posso te chamar?" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-olive-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-olive-600 transition-all">
+                        </div>
+                        <div>
+                            <label for="client-business" class="block text-xs font-semibold uppercase tracking-wider text-olive-700 mb-1.5">Seu Negócio ou Área</label>
+                            <input type="text" id="client-business" required placeholder="Ex: Clínica, Loja, Arquitetura, Advocacia..." class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-olive-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-olive-600 transition-all">
+                        </div>
+                        <div>
+                            <label for="client-idea" class="block text-xs font-semibold uppercase tracking-wider text-olive-700 mb-1.5">O que você precisa?</label>
+                            <textarea id="client-idea" rows="3" required placeholder="Conte brevemente a ideia do seu site..." class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-olive-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-olive-600 transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-olive-800 hover:bg-olive-700 text-cream-50 font-semibold text-sm sm:text-base transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                            <span>Enviar no WhatsApp</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         RODAPÉ (FOOTER)
+    =========================================== -->
+    <footer class="py-10 px-5 sm:px-8 border-t border-olive-900/10 bg-cream-100">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-olive-800/75">
+            <div class="flex items-baseline gap-1.5">
+                <span class="font-sans font-semibold text-olive-900">Gabriel Santoro</span>
+                <span class="font-serif italic text-lg text-olive-600">Sites</span>
+            </div>
+
+            <a href="https://wa.me/5521970420173?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-200/80 hover:bg-olive-800 hover:text-cream-50 text-olive-900 font-medium transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.031 2C6.51 2 2.02 6.49 2.02 12.01c0 1.76.46 3.48 1.34 4.99L2 22l5.15-1.35c1.46.8 3.11 1.22 4.88 1.22h.01c5.52 0 10.01-4.49 10.01-10.01C22.05 6.49 17.55 2 12.031 2zm5.82 14.18c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.19.11-1.93-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.47-5.27-4.68-.15-.2-1.26-1.68-1.26-3.2 0-1.52.8-2.27 1.08-2.58.28-.31.62-.39.82-.39.21 0 .41 0 .59.01.19.01.44-.07.69.53.26.62.88 2.14.96 2.3.08.15.13.34.03.54-.1.2-.15.34-.31.52-.15.18-.32.4-.46.54-.15.15-.31.32-.13.63.18.31.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.21-.31.41-.26.69-.15.28.1 1.8.85 2.11 1 .31.15.52.23.59.36.08.13.08.75-.16 1.43z"/>
+                </svg>
+                WhatsApp: (21) 97042-0173
+            </a>
+
+            <p class="text-center sm:text-right">
+                © <span id="current-year"></span> Gabriel Santoro Sites. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         BOTÃO FLUTUANTE DE WHATSAPP
+    =========================================== -->
+    <a href="https://wa.me/5521970420173?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20Gabriel%20Santoro%20Sites%20e%20gostaria%20de%20fazer%20meu%20site." target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp (21) 97042-0173" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3.5 sm:px-5 rounded-full bg-olive-800 hover:bg-olive-700 text-cream-50 shadow-xl hover:shadow-2xl border border-cream-200/20 transition-all duration-300 hover:-translate-y-0.5">
+        <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 2C6.51 2 2.02 6.49 2.02 12.01c0 1.76.46 3.48 1.34 4.99L2 22l5.15-1.35c1.46.8 3.11 1.22 4.88 1.22h.01c5.52 0 10.01-4.49 10.01-10.01C22.05 6.49 17.55 2 12.031 2zm5.82 14.18c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.19.11-1.93-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.47-5.27-4.68-.15-.2-1.26-1.68-1.26-3.2 0-1.52.8-2.27 1.08-2.58.28-.31.62-.39.82-.39.21 0 .41 0 .59.01.19.01.44-.07.69.53.26.62.88 2.14.96 2.3.08.15.13.34.03.54-.1.2-.15.34-.31.52-.15.18-.32.4-.46.54-.15.15-.31.32-.13.63.18.31.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.21-.31.41-.26.69-.15.28.1 1.8.85 2.11 1 .31.15.52.23.59.36.08.13.08.75-.16 1.43z"/>
+        </svg>
+        <span class="hidden sm:inline text-sm font-medium">Chamar no WhatsApp</span>
+    </a>
+
+    <!-- ==========================================
+         MODAL DE PRÉVIA INTERATIVA (DESKTOP / MOBILE)
+    =========================================== -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-olive-900/70 backdrop-blur-sm p-3 sm:p-6">
+        <div class="w-full max-w-6xl h-[90vh] bg-cream-50 rounded-3xl shadow-2xl border border-olive-900/15 flex flex-col overflow-hidden">
+            <!-- Barra superior do Modal -->
+            <div class="px-4 sm:px-6 py-3.5 bg-cream-200/80 border-b border-olive-900/10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="hidden sm:flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded-full bg-olive-400/50"></span>
+                        <span class="w-3 h-3 rounded-full bg-olive-400/50"></span>
+                        <span class="w-3 h-3 rounded-full bg-olive-400/50"></span>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 id="modal-title" class="font-semibold text-olive-900 text-sm sm:text-base truncate">Prévia do Projeto</h3>
+                        <p id="modal-url-text" class="text-xs text-olive-700/80 truncate"></p>
+                    </div>
+                </div>
+
+                <!-- Controles: Alternar Desktop / Mobile + Abrir Externo + Fechar -->
+                <div class="flex items-center gap-2">
+                    <div class="hidden sm:flex items-center bg-cream-100 p-1 rounded-full border border-olive-900/10">
+                        <button id="view-desktop-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-olive-800 text-cream-50 transition-all flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            Desktop
+                        </button>
+                        <button id="view-mobile-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-olive-800 hover:text-olive-900 transition-all flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            Celular
+                        </button>
+                    </div>
+
+                    <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-olive-800 hover:bg-olive-700 text-cream-50 text-xs font-medium transition-colors flex items-center gap-1.5">
+                        <span>Abrir site</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+
+                    <button id="close-modal-btn" type="button" aria-label="Fechar prévia" class="p-2 rounded-full bg-cream-100 hover:bg-cream-300 text-olive-900 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área do Iframe do Modal -->
+            <div class="flex-1 bg-cream-200/40 flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+                <div id="modal-frame-wrapper" class="w-full h-full bg-white rounded-2xl shadow-lg overflow-hidden border border-olive-900/10 transition-all duration-300">
+                    <iframe id="modal-iframe" title="Prévia interativa do site" class="w-full h-full border-0" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         NOTIFICAÇÃO TOAST (SUBSTITUI ALERT)
+    =========================================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-olive-900 text-cream-50 text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5">
+        <svg class="w-4 h-4 text-olive-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span id="toast-message">Mensagem pronta!</span>
+    </div>
+
+    <!-- ==========================================
+         LÓGICA JAVASCRIPT (PROJETOS, PREVIEWS E INTERAÇÕES)
+    =========================================== -->
+    <script>
+        /* =====================================================================
+           CONFIGURAÇÃO RÁPIDA — EDITE AQUI SEU WHATSAPP E SEUS PROJETOS!
+           ===================================================================== */
+
+        // Número de WhatsApp com DDI + DDD (somente números)
+        const WHATSAPP_NUMBER = "5521970420173";
+
+        // Lista de sites do portfólio
+        const projects = [
+            {
+                title: "Da Hora Decor",
+                category: "Decoração & Eventos",
+                url: "https://dahoradecor.vercel.app/",
+                displayUrl: "dahoradecor.vercel.app",
+                description: "Site visual e sofisticado criado para apresentar serviços e projetos da Da Hora Decor, com navegação leve, foco em estética e contato direto para orçamentos.",
+                tags: ["Design Editorial", "Responsivo", "Alta Conversão"]
+            },
+            {
+                title: "Dr. Coluna",
+                category: "Saúde & Especialidade",
+                url: "https://sitedrcoluna.vercel.app/",
+                displayUrl: "sitedrcoluna.vercel.app",
+                description: "Site institucional moderno desenvolvido para transmitir autoridade e confiança na área da saúde, com estrutura clara e botões estratégicos para agendamento.",
+                tags: ["Landing Page", "Mobile First", "WhatsApp Integrado"]
+            },
+            {
+                title: "Gabriel Rodrigues Advocacia",
+                category: "Advocacia & Direito",
+                url: "https://gabrielrodrigues-adv.vercel.app/",
+                displayUrl: "gabrielrodrigues-adv.vercel.app",
+                description: "Site jurídico elegante e estratégico criado para transmitir credibilidade, apresentar áreas de atuação com clareza e facilitar o atendimento direto ao cliente.",
+                tags: ["Site Jurídico", "Autoridade", "Responsivo"]
+            }
+        ];
+
+        /* =====================================================================
+           RENDERIZAÇÃO DOS CARDS DE PORTFÓLIO COM PREVIEW AO VIVO
+           ===================================================================== */
+        function renderProjects() {
+            const grid = document.getElementById("projects-grid");
+            if (!grid) return;
+
+            grid.innerHTML = projects.map((project, index) => `
+                <article class="group rounded-3xl bg-cream-100 border border-olive-900/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <!-- Barra superior estilo navegador -->
+                    <div class="px-4 py-3 bg-cream-200/80 border-b border-olive-900/10 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="w-2.5 h-2.5 rounded-full bg-olive-400/60"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-olive-400/60"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-olive-400/60"></span>
+                        </div>
+                        <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="flex-1 max-w-[260px] mx-auto px-3 py-1 rounded-full bg-cream-50 border border-olive-900/10 text-[11px] sm:text-xs text-olive-800/80 hover:text-olive-900 truncate text-center transition-colors">
+                            ${project.displayUrl}
+                        </a>
+                        <button type="button" onclick="openPreviewModal(${index})" title="Expandir prévia" class="p-1.5 rounded-lg text-olive-700 hover:bg-cream-300/70 hover:text-olive-900 transition-colors shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Janela de Preview ao Vivo (Iframe escalado para exibir layout completo) -->
+                    <div class="relative w-full aspect-[16/10] bg-cream-200 overflow-hidden cursor-pointer" onclick="openPreviewModal(${index})">
+                        <div class="w-[200%] h-[200%] origin-top-left scale-50 pointer-events-none select-none bg-white">
+                            <iframe
+                                src="${project.url}"
+                                title="Prévia do site ${project.title}"
+                                class="w-full h-full border-0"
+                                loading="lazy"
+                                tabindex="-1"
+                            ></iframe>
+                        </div>
+
+                        <!-- Camada sutil interativa ao passar o mouse -->
+                        <div class="absolute inset-0 bg-olive-900/0 group-hover:bg-olive-900/20 transition-all duration-300 flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 px-4 py-2.5 rounded-full bg-cream-50/95 text-olive-900 text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-2">
+                                <svg class="w-4 h-4 text-olive-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                                Testar Prévia Interativa
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Detalhes e Links do Projeto -->
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-olive-100 text-olive-700 text-xs font-semibold tracking-wide">
+                                    ${project.category}
+                                </span>
+                                <span class="text-xs text-olive-700/70 font-medium flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-olive-600"></span>
+                                    No ar
+                                </span>
+                            </div>
+
+                            <h3 class="text-2xl font-sans font-semibold text-olive-900 mb-2">
+                                ${project.title}
+                            </h3>
+
+                            <p class="text-sm sm:text-base text-olive-800/75 leading-relaxed mb-4">
+                                ${project.description}
+                            </p>
+
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-2">
+                                ${project.tags.map(tag => `
+                                    <span class="px-2.5 py-1 rounded-lg bg-cream-200/80 text-olive-800 text-xs font-medium">
+                                        ${tag}
+                                    </span>
+                                `).join("")}
+                            </div>
+                        </div>
+
+                        <!-- Botões de Ação -->
+                        <div class="pt-4 border-t border-olive-900/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                            <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-full bg-olive-800 hover:bg-olive-700 text-cream-50 text-sm font-medium transition-all flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
+                                <span>Visitar Site</span>
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                </svg>
+                            </a>
+                            <button type="button" onclick="openPreviewModal(${index})" class="py-3 px-4 rounded-full bg-cream-50 hover:bg-cream-200 border border-olive-900/15 text-olive-900 text-sm font-medium transition-all flex items-center justify-center gap-2 whitespace-nowrap">
+                                <svg class="w-4 h-4 text-olive-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                                </svg>
+                                <span>Expandir</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        /* =====================================================================
+           MODAL INTERATIVO (DESKTOP / CELULAR)
+           ===================================================================== */
+        const previewModal = document.getElementById("preview-modal");
+        const modalTitle = document.getElementById("modal-title");
+        const modalUrlText = document.getElementById("modal-url-text");
+        const modalExternalLink = document.getElementById("modal-external-link");
+        const modalIframe = document.getElementById("modal-iframe");
+        const modalFrameWrapper = document.getElementById("modal-frame-wrapper");
+        const viewDesktopBtn = document.getElementById("view-desktop-btn");
+        const viewMobileBtn = document.getElementById("view-mobile-btn");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+
+        function openPreviewModal(index) {
+            try {
+                const project = projects[index];
+                if (!project) return;
+
+                modalTitle.textContent = project.title;
+                modalUrlText.textContent = project.url;
+                modalExternalLink.href = project.url;
+                modalIframe.src = project.url;
+
+                setModalViewport("desktop");
+
+                previewModal.classList.remove("hidden");
+                previewModal.classList.add("flex");
+                document.body.style.overflow = "hidden";
+            } catch (err) {
+                console.error("Erro ao abrir prévia:", err);
+            }
+        }
+
+        function closePreviewModal() {
+            previewModal.classList.add("hidden");
+            previewModal.classList.remove("flex");
+            modalIframe.src = "about:blank";
+            document.body.style.overflow = "";
+        }
+
+        function setModalViewport(mode) {
+            if (mode === "mobile") {
+                modalFrameWrapper.classList.remove("w-full");
+                modalFrameWrapper.classList.add("w-[390px]", "max-w-full");
+                viewMobileBtn.classList.add("bg-olive-800", "text-cream-50");
+                viewMobileBtn.classList.remove("text-olive-800");
+                viewDesktopBtn.classList.remove("bg-olive-800", "text-cream-50");
+                viewDesktopBtn.classList.add("text-olive-800");
+            } else {
+                modalFrameWrapper.classList.remove("w-[390px]", "max-w-full");
+                modalFrameWrapper.classList.add("w-full");
+                viewDesktopBtn.classList.add("bg-olive-800", "text-cream-50");
+                viewDesktopBtn.classList.remove("text-olive-800");
+                viewMobileBtn.classList.remove("bg-olive-800", "text-cream-50");
+                viewMobileBtn.classList.add("text-olive-800");
+            }
+        }
+
+        viewDesktopBtn.addEventListener("click", () => setModalViewport("desktop"));
+        viewMobileBtn.addEventListener("click", () => setModalViewport("mobile"));
+        closeModalBtn.addEventListener("click", closePreviewModal);
+
+        // Fecha o modal ao clicar fora ou pressionar ESC
+        previewModal.addEventListener("click", (e) => {
+            if (e.target === previewModal) closePreviewModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !previewModal.classList.contains("hidden")) {
+                closePreviewModal();
+            }
+        });
+
+        /* =====================================================================
+           MENU MOBILE
+           ===================================================================== */
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const iconMenu = document.getElementById("icon-menu");
+        const iconClose = document.getElementById("icon-close");
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.toggle("hidden");
+            iconMenu.classList.toggle("hidden", !isHidden);
+            iconClose.classList.toggle("hidden", isHidden);
+        }
+
+        mobileMenuBtn.addEventListener("click", toggleMobileMenu);
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => {
+                if (!mobileMenu.classList.contains("hidden")) toggleMobileMenu();
+            });
+        });
+
+        /* =====================================================================
+           FORMULÁRIO DE CONTATO -> ENVIO DIRETO PARA O WHATSAPP
+           ===================================================================== */
+        const contactForm = document.getElementById("contact-form");
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toast-message");
+        let toastTimeout;
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove("opacity-0", "pointer-events-none");
+            toast.classList.add("opacity-100");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("opacity-0", "pointer-events-none");
+                toast.classList.remove("opacity-100");
+            }, 3500);
+        }
+
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            try {
+                const name = document.getElementById("client-name").value.trim();
+                const business = document.getElementById("client-business").value.trim();
+                const idea = document.getElementById("client-idea").value.trim();
+
+                const text = `Olá, Gabriel! Meu nome é ${name}. Vi seu portfólio Gabriel Santoro Sites e gostaria de um orçamento para um site.\n\n*Negócio:* ${business}\n*Ideia do projeto:* ${idea}`;
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+                showToast("Abrindo seu WhatsApp com a mensagem pronta...");
+                window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+                contactForm.reset();
+            } catch (err) {
+                showToast("Não foi possível abrir o WhatsApp. Tente pelo botão direto.");
+            }
+        });
+
+        /* =====================================================================
+           INICIALIZAÇÃO
+           ===================================================================== */
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+        renderProjects();
+    </script>
+</body>
+</html>
