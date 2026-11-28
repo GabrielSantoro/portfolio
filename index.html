@@ -44,6 +44,38 @@
             }
         }
     </script>
+<style>
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#inicio .max-w-5xl>*{animation:entra .7s cubic-bezier(.23,1,.32,1) both}
+#inicio .max-w-5xl>*:nth-child(2){animation-delay:.08s}#inicio .max-w-5xl>*:nth-child(3){animation-delay:.16s}#inicio .max-w-5xl>*:nth-child(n+4){animation-delay:.24s}
+a:focus-visible,button:focus-visible{outline:2px solid #556B45;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* tactile-design */
+:root{--ring:0 0 0 1px rgb(31 41 26/.08);--drop:0 1px 2px 0 rgb(31 41 26/.12);--ease:cubic-bezier(.23,1,.32,1)}
+/* sombras nítidas no lugar das grandes e borradas */
+.shadow-sm,.shadow-md,.hover\:shadow-md:hover,.shadow-lg,.hover\:shadow-lg:hover{box-shadow:var(--ring),var(--drop)!important}
+.shadow-xl,.hover\:shadow-xl:hover,.shadow-2xl,.hover\:shadow-2xl:hover{box-shadow:var(--ring),var(--drop),0 3px 4px -2px rgb(31 41 26/.12)!important}
+#preview-modal>div{box-shadow:var(--ring),0 6px 8px -4px rgb(0 0 0/.2)!important}
+/* nada de transition: all */
+.transition-all{transition-property:transform,background-color,color,box-shadow,border-color,opacity!important;transition-timing-function:var(--ease)!important;transition-duration:.15s!important}
+/* botões secundários: branco elevado, sem borda */
+a.bg-cream-50.border,button.bg-cream-50.border{background:#fff!important;border-color:transparent!important;box-shadow:var(--ring),var(--drop)}
+/* apertar ao clicar */
+a.rounded-full:active,button:active,#contact-form button:active{transform:scale(.97)}
+#projects-grid article:active,#diferenciais .rounded-3xl:active{transform:scale(.99)}
+/* campos como poço: fundo afundado, sem borda, 16px */
+#contact-form input,#contact-form textarea{background:#F1E9DC!important;border-color:transparent!important;font-size:16px!important}
+#contact-form input:focus,#contact-form textarea:focus{background:#E5D9C5!important}
+/* fundo do modal: preto 30% com 2px de desfoque */
+#preview-modal{background:rgb(0 0 0/.3)!important;backdrop-filter:blur(2px)!important}
+#preview-modal.flex>div{animation:sobe .24s var(--ease)}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* hover só com mouse */
+@media (hover:none){#projects-grid article:hover,#diferenciais .rounded-3xl:hover{transform:none!important}}
+/* toque: alvos de 44px */
+@media (max-width:767px){#projects-grid button,#mobile-menu-btn{min-height:44px;min-width:44px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="bg-cream-100 text-olive-900 font-sans antialiased selection:bg-olive-700 selection:text-cream-50 overflow-x-hidden">
 
@@ -66,7 +98,7 @@
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-olive-800/80">
                 <a href="#projetos" class="hover:text-olive-900 transition-colors">Projetos</a>
                 <a href="#diferenciais" class="hover:text-olive-900 transition-colors">Diferenciais</a>
-                <a href="#processo" class="hover:text-olive-900 transition-colors">Como Funciona</a>
+                <a href="#processo" class="hover:text-olive-900 transition-colors">Como funciona</a>
                 <a href="#contato" class="px-5 py-2.5 rounded-full bg-olive-800 text-cream-50 hover:bg-olive-700 transition-all shadow-sm hover:shadow-md">
                     Quero meu site
                 </a>
@@ -88,9 +120,9 @@
             <div class="flex flex-col space-y-3 text-base font-medium text-olive-900">
                 <a href="#projetos" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-cream-200 transition-colors">Projetos</a>
                 <a href="#diferenciais" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-cream-200 transition-colors">Diferenciais</a>
-                <a href="#processo" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-cream-200 transition-colors">Como Funciona</a>
+                <a href="#processo" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-cream-200 transition-colors">Como funciona</a>
                 <a href="#contato" class="mobile-link mt-2 py-3 px-4 text-center rounded-full bg-olive-800 text-cream-50 hover:bg-olive-700 transition-colors">
-                    Solicitar Orçamento
+                    Quero meu site
                 </a>
             </div>
         </div>
@@ -101,14 +133,11 @@
     =========================================== -->
     <section id="inicio" class="pt-32 pb-20 sm:pt-40 sm:pb-28 px-5 sm:px-8 relative">
         <!-- Detalhe orgânico suave de fundo -->
-        <div class="pointer-events-none absolute top-24 right-0 w-72 h-72 sm:w-96 sm:h-96 bg-olive-200/40 rounded-full blur-3xl -z-10"></div>
-        <div class="pointer-events-none absolute bottom-0 left-0 w-64 h-64 bg-cream-300/50 rounded-full blur-3xl -z-10"></div>
 
         <div class="max-w-5xl mx-auto text-center">
             <!-- Selo de disponibilidade -->
             <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cream-200/90 border border-olive-900/10 text-xs sm:text-sm font-medium text-olive-800 mb-8">
                 <span class="relative flex h-2.5 w-2.5">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-olive-600 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-olive-600"></span>
                 </span>
                 Agenda aberta para novos projetos
@@ -129,8 +158,8 @@
 
             <!-- Botões de Ação -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#projetos" class="w-full sm:w-auto px-8 py-4 rounded-full bg-olive-800 text-cream-50 font-medium text-base hover:bg-olive-700 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
-                    Explorar Portfólio
+                <a href="#projetos" class="w-full sm:w-auto px-8 py-4 rounded-full bg-olive-800 text-cream-50 font-medium text-base hover:bg-olive-700 transition-all shadow-md hover:shadow-lg active:scale-[.97] flex items-center justify-center gap-2">
+                    Ver projetos
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                     </svg>
@@ -146,19 +175,19 @@
                     <span class="w-8 h-8 rounded-full bg-olive-100 text-olive-700 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                     </span>
-                    <span>100% Adaptado para Celular</span>
+                    <span>Feito para o celular</span>
                 </div>
                 <div class="flex items-center justify-center gap-2.5">
                     <span class="w-8 h-8 rounded-full bg-olive-100 text-olive-700 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                     </span>
-                    <span>Carregamento Ultra Rápido</span>
+                    <span>Carrega rápido</span>
                 </div>
                 <div class="flex items-center justify-center gap-2.5">
                     <span class="w-8 h-8 rounded-full bg-olive-100 text-olive-700 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                     </span>
-                    <span>Design Exclusivo e Moderno</span>
+                    <span>Design exclusivo</span>
                 </div>
             </div>
         </div>
@@ -173,7 +202,7 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
                 <div>
                     <span class="text-xs font-semibold uppercase tracking-[0.2em] text-olive-600">
-                        Trabalhos Realizados
+                        Trabalhos realizados
                     </span>
                     <h2 class="mt-2 text-3xl sm:text-4xl md:text-5xl font-sans font-semibold text-olive-900 tracking-tight">
                         Sites criados com <span class="font-serif italic font-medium text-olive-600">propósito</span>
@@ -210,7 +239,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
                 <!-- Card 1 -->
-                <div class="p-8 rounded-3xl bg-cream-200/60 border border-olive-900/10 hover:border-olive-600/40 transition-all">
+                <div class="p-8 rounded-3xl bg-cream-200/60 border border-olive-900/10 hover:border-olive-600/40 hover:-translate-y-0.5 transition-all">
                     <div class="w-12 h-12 rounded-2xl bg-olive-800 text-cream-50 flex items-center justify-center mb-6">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
@@ -225,7 +254,7 @@
                 </div>
 
                 <!-- Card 2 -->
-                <div class="p-8 rounded-3xl bg-cream-200/60 border border-olive-900/10 hover:border-olive-600/40 transition-all">
+                <div class="p-8 rounded-3xl bg-cream-200/60 border border-olive-900/10 hover:border-olive-600/40 hover:-translate-y-0.5 transition-all">
                     <div class="w-12 h-12 rounded-2xl bg-olive-800 text-cream-50 flex items-center justify-center mb-6">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
@@ -235,12 +264,12 @@
                         Experiência impecável no <span class="font-serif italic text-olive-600 font-medium">celular</span>
                     </h3>
                     <p class="text-olive-800/75 text-sm sm:text-base leading-relaxed">
-                        Mais de 80% das pessoas vão acessar seu site pelo Instagram ou WhatsApp. Seu projeto nasce desenhado para brilhar na palma da mão.
+                        A maioria dos seus clientes vai chegar pelo Instagram ou pelo WhatsApp, no celular. Seu projeto nasce desenhado para brilhar na palma da mão.
                     </p>
                 </div>
 
                 <!-- Card 3 -->
-                <div class="p-8 rounded-3xl bg-cream-200/60 border border-olive-900/10 hover:border-olive-600/40 transition-all">
+                <div class="p-8 rounded-3xl bg-cream-200/60 border border-olive-900/10 hover:border-olive-600/40 hover:-translate-y-0.5 transition-all">
                     <div class="w-12 h-12 rounded-2xl bg-olive-800 text-cream-50 flex items-center justify-center mb-6">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
@@ -264,7 +293,7 @@
         <div class="max-w-6xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <span class="text-xs font-semibold uppercase tracking-[0.2em] text-olive-600">
-                    Simples e Sem Complicação
+                    Simples e sem complicação
                 </span>
                 <h2 class="mt-3 text-3xl sm:text-4xl font-sans font-semibold text-olive-900">
                     Do primeiro contato ao site <span class="font-serif italic font-medium text-olive-600">no ar</span>
@@ -274,7 +303,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="relative p-6 sm:p-8 rounded-3xl bg-cream-50 border border-olive-900/10">
                     <span class="font-serif italic text-5xl text-olive-200 font-semibold block mb-4">01</span>
-                    <h3 class="text-lg font-semibold text-olive-900 mb-2">Alinhamento Rápido</h3>
+                    <h3 class="text-lg font-semibold text-olive-900 mb-2">Alinhamento rápido</h3>
                     <p class="text-sm sm:text-base text-olive-800/75 leading-relaxed">
                         Conversamos sobre o seu negócio, seu público e o estilo visual que melhor representa a sua marca.
                     </p>
@@ -282,7 +311,7 @@
 
                 <div class="relative p-6 sm:p-8 rounded-3xl bg-cream-50 border border-olive-900/10">
                     <span class="font-serif italic text-5xl text-olive-200 font-semibold block mb-4">02</span>
-                    <h3 class="text-lg font-semibold text-olive-900 mb-2">Criação & Prévia</h3>
+                    <h3 class="text-lg font-semibold text-olive-900 mb-2">Criação e prévia</h3>
                     <p class="text-sm sm:text-base text-olive-800/75 leading-relaxed">
                         Eu desenvolvo o design e o código do seu site, e você acompanha a prévia real para ajustar cada detalhe até ficar perfeito.
                     </p>
@@ -290,7 +319,7 @@
 
                 <div class="relative p-6 sm:p-8 rounded-3xl bg-cream-50 border border-olive-900/10">
                     <span class="font-serif italic text-5xl text-olive-200 font-semibold block mb-4">03</span>
-                    <h3 class="text-lg font-semibold text-olive-900 mb-2">Publicação & Entrega</h3>
+                    <h3 class="text-lg font-semibold text-olive-900 mb-2">Publicação e entrega</h3>
                     <p class="text-sm sm:text-base text-olive-800/75 leading-relaxed">
                         Seu site vai ao ar pronto para receber acessos, configurado para celular e preparado para atrair novos clientes.
                     </p>
@@ -305,8 +334,6 @@
     <section id="contato" class="py-20 sm:py-28 px-5 sm:px-8">
         <div class="max-w-5xl mx-auto rounded-[2rem] bg-olive-800 text-cream-50 p-8 sm:p-12 md:p-16 shadow-xl relative overflow-hidden">
             <!-- Decoração sutil de fundo -->
-            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-olive-600/30 blur-3xl"></div>
-            <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-olive-900/50 blur-3xl"></div>
 
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <!-- Coluna de Copy -->
@@ -333,7 +360,7 @@
 
                     <!-- Link Direto para o WhatsApp -->
                     <div class="pt-3">
-                        <a href="https://wa.me/5521970420173?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20Gabriel%20Santoro%20Sites%20e%20quero%20fazer%20meu%20site%20com%20voc%C3%AA." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-olive-700/80 hover:bg-olive-600 border border-cream-200/20 text-cream-50 transition-all shadow-md hover:shadow-lg group">
+                        <a href="https://wa.me/5521970420173?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20Gabriel%20Santoro%20Sites%20e%20quero%20fazer%20meu%20site%20com%20voc%C3%AA." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-olive-700/80 hover:bg-olive-600 border border-cream-200/20 text-cream-50 transition-all shadow-md hover:shadow-lg active:scale-[.97] group">
                             <span class="w-10 h-10 rounded-full bg-cream-50 text-olive-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M12.031 2C6.51 2 2.02 6.49 2.02 12.01c0 1.76.46 3.48 1.34 4.99L2 22l5.15-1.35c1.46.8 3.11 1.22 4.88 1.22h.01c5.52 0 10.01-4.49 10.01-10.01C22.05 6.49 17.55 2 12.031 2zm5.82 14.18c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.19.11-1.93-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.47-5.27-4.68-.15-.2-1.26-1.68-1.26-3.2 0-1.52.8-2.27 1.08-2.58.28-.31.62-.39.82-.39.21 0 .41 0 .59.01.19.01.44-.07.69.53.26.62.88 2.14.96 2.3.08.15.13.34.03.54-.1.2-.15.34-.31.52-.15.18-.32.4-.46.54-.15.15-.31.32-.13.63.18.31.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.21-.31.41-.26.69-.15.28.1 1.8.85 2.11 1 .31.15.52.23.59.36.08.13.08.75-.16 1.43z"/>
@@ -352,18 +379,18 @@
                 <div class="lg:col-span-6">
                     <form id="contact-form" class="bg-cream-50 text-olive-900 p-6 sm:p-8 rounded-3xl shadow-lg space-y-4">
                         <div>
-                            <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-olive-700 mb-1.5">Seu Nome</label>
+                            <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-olive-700 mb-1.5">Seu nome</label>
                             <input type="text" id="client-name" required placeholder="Como posso te chamar?" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-olive-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-olive-600 transition-all">
                         </div>
                         <div>
-                            <label for="client-business" class="block text-xs font-semibold uppercase tracking-wider text-olive-700 mb-1.5">Seu Negócio ou Área</label>
+                            <label for="client-business" class="block text-xs font-semibold uppercase tracking-wider text-olive-700 mb-1.5">Seu negócio ou área</label>
                             <input type="text" id="client-business" required placeholder="Ex: Clínica, Loja, Arquitetura, Advocacia..." class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-olive-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-olive-600 transition-all">
                         </div>
                         <div>
                             <label for="client-idea" class="block text-xs font-semibold uppercase tracking-wider text-olive-700 mb-1.5">O que você precisa?</label>
                             <textarea id="client-idea" rows="3" required placeholder="Conte brevemente a ideia do seu site..." class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-olive-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-olive-600 transition-all resize-none"></textarea>
                         </div>
-                        <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-olive-800 hover:bg-olive-700 text-cream-50 font-semibold text-sm sm:text-base transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-olive-800 hover:bg-olive-700 text-cream-50 font-semibold text-sm sm:text-base transition-all shadow-md hover:shadow-lg active:scale-[.97] flex items-center justify-center gap-2">
                             <span>Enviar no WhatsApp</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </button>
@@ -481,10 +508,10 @@
         const projects = [
             {
                 title: "Da Hora Decor",
-                category: "Decoração & Eventos",
+                category: "Revestimentos & Decoração",
                 url: "https://dahoradecor.vercel.app/",
                 displayUrl: "dahoradecor.vercel.app",
-                description: "Site visual e sofisticado criado para apresentar serviços e projetos da Da Hora Decor, com navegação leve, foco em estética e contato direto para orçamentos.",
+                description: "Site em preto e dourado para a Da Hora Decor, com galeria de projetos reais que abre em tela cheia, com navegação leve, foco em estética e contato direto para orçamentos.",
                 tags: ["Design Editorial", "Responsivo", "Alta Conversão"]
             },
             {
@@ -513,7 +540,7 @@
             if (!grid) return;
 
             grid.innerHTML = projects.map((project, index) => `
-                <article class="group rounded-3xl bg-cream-100 border border-olive-900/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <article class="group rounded-3xl bg-cream-100 border border-olive-900/10 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col">
                     <!-- Barra superior estilo navegador -->
                     <div class="px-4 py-3 bg-cream-200/80 border-b border-olive-900/10 flex items-center justify-between gap-3">
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -550,7 +577,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                                 </svg>
-                                Testar Prévia Interativa
+                                Testar prévia
                             </span>
                         </div>
                     </div>
@@ -589,7 +616,7 @@
                         <!-- Botões de Ação -->
                         <div class="pt-4 border-t border-olive-900/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                             <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-full bg-olive-800 hover:bg-olive-700 text-cream-50 text-sm font-medium transition-all flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
-                                <span>Visitar Site</span>
+                                <span>Visitar site</span>
                                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                                 </svg>
@@ -742,5 +769,11 @@
         document.getElementById("current-year").textContent = new Date().getFullYear();
         renderProjects();
     </script>
+<script>
+(()=>{const wa=document.querySelector('a.fixed.bottom-5');if(!wa||!('IntersectionObserver'in window))return;const v=new Set();
+wa.style.transition='opacity .2s,transform .25s cubic-bezier(.23,1,.32,1)';
+new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));const h=v.size>0;wa.style.opacity=h?0:'';wa.style.transform=h?'translateY(16px)':'';wa.style.pointerEvents=h?'none':''},{threshold:.25}).observe(document.getElementById('inicio'));
+})();
+</script>
 </body>
 </html>
